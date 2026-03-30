@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Invoice – Rally Movement Co., Ltd</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&family=Sarabun:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink:#0E1117; --ink2:#3D4451; --ink3:#7C8495;
+    --rule:#DDE1EA; --fill-bg:#F5F7FA; --fill-focus:#EBF1FF;
+    --accent:#1B4FD8; --accent2:#0F3BA8;
+    --paper:#FFFFFF; --band:#0E1117; --band2:#1B2230; --teal:#163259;
+    --mono:"JetBrains Mono",monospace;
+    --sans:"DM Sans",system-ui,sans-serif;
+    --sans-th:"Sarabun","DM Sans",system-ui,sans-serif;
+    --serif:"DM Serif Display",Georgia,serif;
+    --radius:5px;
+    --shadow:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.05);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);font-size:12px;color:var(--ink);background:#EBEEF4;min-height:100vh;padding:16px 12px 48px}
+
+  /* TOP BAR */
+  .topbar{max-width:900px;margin:0 auto 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .topbar-left{display:flex;align-items:center;gap:10px}
+  .topbar-title{font-size:10px;font-weight:500;color:var(--ink3);letter-spacing:.08em;text-transform:uppercase}
+  .lang-toggle{display:flex;border-radius:20px;overflow:hidden;border:1.5px solid var(--rule);background:#fff}
+  .lang-btn{padding:5px 14px;font-size:11px;font-weight:700;border:none;background:transparent;cursor:pointer;color:var(--ink3);transition:background .15s,color .15s;letter-spacing:.06em}
+  .lang-btn.active{background:var(--accent);color:#fff}
+  .btn-print{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);padding:8px 16px;font-size:12px;font-weight:600;cursor:pointer;transition:background .18s,transform .12s;-webkit-tap-highlight-color:transparent}
+  .btn-print:hover{background:var(--accent2)}
+  .btn-print:active{transform:scale(.97)}
+
+  /* PAPER */
+  .paper{max-width:900px;margin:0 auto;background:var(--paper);border-radius:8px;box-shadow:var(--shadow);overflow:hidden}
+
+  /* HEADER */
+  .header-band{background:var(--band);padding:20px 28px 18px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start}
+  .inv-word-en{font-family:var(--serif);font-size:clamp(28px,6vw,44px);color:#fff;line-height:1;letter-spacing:-.01em}
+  .inv-word-th{display:none;font-size:clamp(22px,5vw,34px);color:#fff;line-height:1.15;font-weight:600;font-family:var(--sans-th)}
+  .header-right{display:flex;flex-direction:column;gap:6px;align-items:flex-end;min-width:180px}
+  .meta-box{width:100%;background:var(--band2);border-radius:4px;padding:5px 9px}
+  .meta-box label{display:block;font-size:7.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#5C7099;margin-bottom:2px}
+  .meta-box input{width:100%;background:transparent;border:none;outline:none;color:#fff;font-family:var(--mono);font-size:12px;font-weight:600;caret-color:var(--accent)}
+  .meta-box input::placeholder{color:#2E4066}
+
+  /* BODY */
+  .body-wrap{padding:16px 28px 20px}
+
+  /* PARTIES */
+  .parties{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  .party-card{border:1.5px solid var(--rule);border-radius:7px;overflow:hidden}
+  .party-head{background:var(--teal);padding:5px 10px;font-size:7.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#99B8D4}
+  .party-body{padding:10px;display:flex;flex-direction:column;gap:6px}
+
+  /* FIELDS */
+  .field{display:flex;flex-direction:column;gap:2px}
+  .field label{font-size:7.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+  .field input,.field textarea{background:var(--fill-bg);border:1.5px solid transparent;border-radius:var(--radius);padding:6px 8px;font-family:inherit;font-size:12px;color:var(--ink);outline:none;transition:border-color .15s,background .15s;width:100%;-webkit-appearance:none}
+  .field input:focus,.field textarea:focus{border-color:var(--accent);background:var(--fill-focus)}
+  .field textarea{resize:vertical;min-height:44px;line-height:1.4}
+  .field input.ro{background:#EFF6FF;color:var(--accent2);font-weight:600;cursor:default}
+  .field-row{display:grid;gap:6px}
+  .field-row.c2{grid-template-columns:1fr 1fr}
+  .field-row.c3{grid-template-columns:2fr 1fr 1fr}
+
+  /* SECTION LABEL */
+  .section-label{font-size:7.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#fff;background:var(--teal);padding:4px 10px}
+
+  /* SERVICES */
+  .services-wrap{border:1.5px solid var(--rule);border-radius:7px;overflow:hidden;margin-bottom:14px}
+  .services-head{display:grid;grid-template-columns:3fr .65fr 1fr 1.1fr 1.15fr;background:var(--band);padding:6px 8px;gap:5px}
+  .services-head span{font-size:7.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5C7099}
+  .services-head span:last-child{text-align:right}
+  .service-row{display:grid;grid-template-columns:3fr .65fr 1fr 1.1fr 1.15fr;gap:5px;padding:5px 8px;border-top:1px solid var(--rule);align-items:center}
+  .service-row:nth-child(even){background:#FAFBFD}
+  .service-row input{background:var(--fill-bg);border:1.5px solid transparent;border-radius:4px;padding:5px 6px;font-family:inherit;font-size:12px;color:var(--ink);outline:none;width:100%;transition:border-color .15s,background .15s;-webkit-appearance:none}
+  .service-row input:focus{border-color:var(--accent);background:var(--fill-focus)}
+  .service-row input.right{text-align:right}
+  .service-row .row-total{background:#EEF2FF;border:none;font-weight:600;color:var(--accent2);pointer-events:none;text-align:right}
+  .add-row-btn{display:flex;align-items:center;gap:5px;margin:5px 8px 6px;background:none;border:1.5px dashed var(--rule);border-radius:4px;width:calc(100% - 16px);padding:5px 10px;color:var(--ink3);font-family:inherit;font-size:11px;cursor:pointer;transition:border-color .15s,color .15s}
+  .add-row-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* BOTTOM */
+  .bottom-grid{display:grid;grid-template-columns:1fr 240px;gap:14px;margin-bottom:14px;align-items:start}
+  .notes-card{border:1.5px solid var(--rule);border-radius:7px;overflow:hidden}
+  .notes-inner{padding:10px;display:flex;flex-direction:column;gap:6px}
+  .totals-card{border:1.5px solid var(--rule);border-radius:7px;overflow:hidden}
+  .totals-row{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-top:1px solid var(--rule);gap:10px}
+  .totals-row:first-child{border-top:none}
+  .totals-row label{font-size:11px;color:var(--ink2);white-space:nowrap}
+  .totals-row input{width:100px;background:var(--fill-bg);border:1.5px solid transparent;border-radius:4px;padding:5px 7px;font-family:var(--mono);font-size:11px;text-align:right;color:var(--ink);outline:none;transition:border-color .15s;-webkit-appearance:none}
+  .totals-row input:focus{border-color:var(--accent);background:var(--fill-focus)}
+  .totals-row.is-total{background:var(--band);padding:10px 12px}
+  .totals-row.is-total label{color:#8FA3BF;font-weight:600;font-size:11px}
+  .totals-row.is-total input{background:#1B2230;border-color:transparent;color:#fff;font-weight:700;font-size:13px;pointer-events:none}
+  .currency-row{display:flex;align-items:center;gap:8px;padding:7px 12px;border-top:1px solid var(--rule)}
+  .currency-row label{font-size:11px;color:var(--ink2)}
+  .currency-row select{background:var(--fill-bg);border:1.5px solid transparent;border-radius:4px;padding:5px 24px 5px 7px;font-family:inherit;font-size:11px;color:var(--ink);outline:none;cursor:pointer;transition:border-color .15s;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237C8495' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 7px center}
+  .currency-row select:focus{border-color:var(--accent)}
+
+  /* BENEFICIARY */
+  .bene-wrap{border:1.5px solid var(--rule);border-radius:7px;overflow:hidden;margin-bottom:14px}
+  .bene-body{padding:10px;display:flex;flex-direction:column;gap:8px}
+  .bene-sub-label{font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);padding-bottom:4px;border-bottom:1px solid var(--rule)}
+  .addr-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+  .bank-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+
+  /* SIGNATURE */
+  .sig-strip{background:var(--band);border-radius:7px;padding:14px 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .sig-box label{display:block;font-size:7.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5C7099;margin-bottom:7px}
+  .sig-line{border-bottom:1.5px solid #2E4066;padding-bottom:5px;min-height:28px}
+  .sig-box input{background:transparent;border:none;outline:none;color:#fff;font-family:inherit;font-size:12px;width:100%;caret-color:var(--accent)}
+  .sig-box input::placeholder{color:#2E4066}
+
+  /* RESPONSIVE */
+  @media(max-width:620px){
+    .parties,.bottom-grid{grid-template-columns:1fr}
+    .header-band{padding:16px 16px 14px}
+    .body-wrap{padding:14px 14px 18px}
+    .header-right{align-items:flex-start;min-width:0;width:100%}
+    .field-row.c2,.field-row.c3{grid-template-columns:1fr}
+    .addr-grid,.bank-grid{grid-template-columns:1fr}
+    .sig-strip{grid-template-columns:1fr}
+    .services-head{display:none}
+    .service-row{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
+    .service-row input:first-child{grid-column:1/-1}
+  }
+
+  /* PRINT */
+  @media print{
+    body{background:#fff;padding:0}
+    .topbar,.add-row-btn{display:none!important}
+    .paper{box-shadow:none;border-radius:0;max-width:100%}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .field input,.field textarea,.service-row input,.totals-row input,.currency-row select,.sig-box input,.meta-box input{border:none!important;background:transparent!important}
+    .field input.ro{background:#EFF6FF!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
+      <button class="lang-btn" onclick="setLang('th')" id="btn-th">TH</button>
+    </div>
+    <span class="topbar-title" data-en="Invoice · Rally Movement Co., Ltd" data-th="ใบแจ้งหนี้ · Rally Movement Co., Ltd">Invoice · Rally Movement Co., Ltd</span>
+  </div>
+  <button class="btn-print" onclick="window.print()">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    <span data-en="Save / Print PDF" data-th="บันทึก / พิมพ์ PDF">Save / Print PDF</span>
+  </button>
+</div>
+
+<div class="paper">
+
+  <!-- HEADER -->
+  <div class="header-band">
+    <div>
+      <div class="inv-word-en" id="inv-word-en">Invoice</div>
+      <div class="inv-word-th" id="inv-word-th">ใบแจ้งหนี้</div>
+    </div>
+    <div class="header-right">
+      <div class="meta-box">
+        <label data-en="Invoice Number" data-th="เลขที่ใบแจ้งหนี้">Invoice Number</label>
+        <input type="text" placeholder="INV-0001"/>
+      </div>
+      <div class="meta-box">
+        <label data-en="Invoice Date" data-th="วันที่ออกใบแจ้งหนี้">Invoice Date</label>
+        <input type="date" id="inv-date"/>
+      </div>
+      <div class="meta-box">
+        <label data-en="Due Date" data-th="วันครบกำหนดชำระ">Due Date</label>
+        <input type="date" id="due-date"/>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-wrap">
+
+    <!-- PARTIES -->
+    <div class="parties">
+      <div class="party-card">
+        <div class="party-head" data-en="▲ From — Seller" data-th="▲ จาก — ผู้ขาย">▲ From — Seller</div>
+        <div class="party-body">
+          <div class="field"><label data-en="Company / Full Name" data-th="ชื่อบริษัท / ชื่อ-นามสกุล">Company / Full Name</label><input type="text" data-en-ph="Your name or company" data-th-ph="ชื่อหรือชื่อบริษัทของคุณ" placeholder="Your name or company"/></div>
+          <div class="field-row c2">
+            <div class="field"><label data-en="Tax ID / VAT" data-th="เลขประจำตัวผู้เสียภาษี">Tax ID / VAT</label><input type="text" data-en-ph="e.g. 1234567890" data-th-ph="เช่น 1234567890" placeholder="e.g. 1234567890"/></div>
+            <div class="field"><label data-en="Country" data-th="ประเทศ">Country</label><input type="text" data-en-ph="e.g. United States" data-th-ph="เช่น ไทย" placeholder="e.g. United States"/></div>
+          </div>
+          <div class="field"><label data-en="Address" data-th="ที่อยู่">Address</label><input type="text" data-en-ph="Street / Building / Unit" data-th-ph="ถนน / อาคาร / ห้อง" placeholder="Street / Building / Unit"/></div>
+          <div class="field-row c3">
+            <div class="field"><label data-en="City" data-th="เมือง">City</label><input type="text" data-en-ph="City" data-th-ph="เมือง" placeholder="City"/></div>
+            <div class="field"><label data-en="Postal Code" data-th="รหัสไปรษณีย์">Postal</label><input type="text" placeholder="00000"/></div>
+            <div class="field"><label data-en="State / Region" data-th="จังหวัด">State</label><input type="text" data-en-ph="State" data-th-ph="จังหวัด" placeholder="State"/></div>
+          </div>
+          <div class="field-row c2">
+            <div class="field"><label data-en="Email" data-th="อีเมล">Email</label><input type="email" placeholder="you@email.com"/></div>
+            <div class="field"><label data-en="Phone" data-th="โทรศัพท์">Phone</label><input type="tel" placeholder="+1 000 000 0000"/></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="party-card">
+        <div class="party-head" data-en="▼ To — Buyer / Client" data-th="▼ ถึง — ผู้ซื้อ / ลูกค้า">▼ To — Buyer / Client</div>
+        <div class="party-body">
+          <div class="field"><label data-en="Company Name" data-th="ชื่อบริษัท">Company Name</label><input class="ro" type="text" value="RALLY MOVEMENT CO.,LTD"/></div>
+          <div class="field"><label data-en="Address" data-th="ที่อยู่">Address</label><input class="ro" type="text" value="60/1 RANONG 2 ROAD"/></div>
+          <div class="field-row c2">
+            <div class="field"><label data-en="Sub-district" data-th="แขวง">Sub-district</label><input class="ro" type="text" value="THANON NAKHONCHAISRI"/></div>
+            <div class="field"><label data-en="District" data-th="เขต">District</label><input class="ro" type="text" value="DUSIT"/></div>
+          </div>
+          <div class="field-row c3">
+            <div class="field"><label data-en="City" data-th="เมือง">City</label><input class="ro" type="text" value="BANGKOK"/></div>
+            <div class="field"><label data-en="Postal Code" data-th="รหัสไปรษณีย์">Postal</label><input class="ro" type="text" value="10300"/></div>
+            <div class="field"><label data-en="Country" data-th="ประเทศ">Country</label><input class="ro" type="text" value="THAILAND"/></div>
+          </div>
+          <div class="field"><label data-en="Tax ID" data-th="เลขประจำตัวผู้เสียภาษี">Tax ID</label><input class="ro" type="text" value="0105562209321"/></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="services-wrap">
+      <div class="section-label" data-en="Description of Services" data-th="รายละเอียดการให้บริการ">Description of Services</div>
+      <div class="services-head">
+        <span data-en="Description" data-th="รายละเอียด">Description</span>
+        <span data-en="Qty" data-th="จำนวน">Qty</span>
+        <span data-en="Unit" data-th="หน่วย">Unit</span>
+        <span style="text-align:right" data-en="Unit Price" data-th="ราคาต่อหน่วย">Unit Price</span>
+        <span data-en="Amount" data-th="จำนวนเงิน">Amount</span>
+      </div>
+      <div id="service-rows"></div>
+      <button class="add-row-btn" onclick="addRow()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span data-en="Add Line Item" data-th="เพิ่มรายการ">Add Line Item</span>
+      </button>
+    </div>
+
+    <!-- BOTTOM GRID -->
+    <div class="bottom-grid">
+      <div class="notes-card">
+        <div class="section-label" data-en="Notes / Payment Terms" data-th="หมายเหตุ / เงื่อนไขการชำระเงิน">Notes / Payment Terms</div>
+        <div class="notes-inner">
+          <div class="field"><label data-en="Payment Terms" data-th="เงื่อนไขการชำระเงิน">Payment Terms</label><textarea data-en-ph="e.g. Payment due within 30 days of invoice date." data-th-ph="เช่น ชำระภายใน 30 วันหลังจากวันที่ออกใบแจ้งหนี้" placeholder="e.g. Payment due within 30 days of invoice date."></textarea></div>
+          <div class="field"><label data-en="Additional Notes" data-th="หมายเหตุเพิ่มเติม">Additional Notes</label><textarea data-en-ph="Any additional information or conditions..." data-th-ph="ข้อมูลหรือเงื่อนไขเพิ่มเติม..." placeholder="Any additional information or conditions..."></textarea></div>
+        </div>
+      </div>
+      <div class="totals-card">
+        <div class="section-label" data-en="Summary" data-th="สรุปยอด">Summary</div>
+        <div class="currency-row">
+          <label data-en="Currency" data-th="สกุลเงิน">Currency</label>
+          <select id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>THB</option><option>SGD</option><option>AUD</option><option>JPY</option><option>CNY</option></select>
+        </div>
+        <div class="totals-row"><label data-en="Subtotal" data-th="ยอดรวม">Subtotal</label><input type="text" id="subtotal" readonly placeholder="0.00" style="pointer-events:none"/></div>
+        <div class="totals-row"><label data-en="Discount" data-th="ส่วนลด">Discount</label><input type="number" id="discount" placeholder="0.00" min="0" step="0.01" oninput="calcTotals()"/></div>
+        <div class="totals-row"><label data-en="Tax / VAT" data-th="ภาษี / VAT">Tax / VAT</label><input type="number" id="tax" placeholder="0.00" min="0" step="0.01" oninput="calcTotals()"/></div>
+        <div class="totals-row is-total"><label data-en="Total Due" data-th="ยอดรวมสุทธิ">Total Due</label><input type="text" id="grand-total" readonly placeholder="0.00"/></div>
+      </div>
+    </div>
+
+    <!-- BENEFICIARY -->
+    <div class="bene-wrap">
+      <div class="section-label" data-en="Beneficiary &amp; Banking Details" data-th="ข้อมูลผู้รับเงิน &amp; บัญชีธนาคาร">Beneficiary &amp; Banking Details</div>
+      <div class="bene-body">
+        <div>
+          <div class="bene-sub-label" data-en="6.1 Beneficiary Name" data-th="6.1 ชื่อผู้รับเงิน">6.1 Beneficiary Name</div>
+          <div class="field" style="margin-top:6px"><label data-en="Full Name on Bank Account" data-th="ชื่อ-นามสกุลตามบัญชีธนาคาร">Full Name on Bank Account</label><input type="text" data-en-ph="Name on the bank account" data-th-ph="ชื่อตามบัญชีธนาคาร" placeholder="Name on the bank account"/></div>
+        </div>
+        <div>
+          <div class="bene-sub-label" data-en="6.2 Beneficiary Address" data-th="6.2 ที่อยู่ผู้รับเงิน">6.2 Beneficiary Address</div>
+          <div class="addr-grid">
+            <div class="field"><label data-en="6.2a Building / House No." data-th="6.2a บ้านเลขที่ / อาคาร">6.2a Building / House No.</label><input type="text" data-en-ph="e.g. 42" data-th-ph="เช่น 42" placeholder="e.g. 42"/></div>
+            <div class="field"><label data-en="6.2b Building Name" data-th="6.2b ชื่ออาคาร">6.2b Building Name</label><input type="text" data-en-ph="e.g. Sunset Tower" data-th-ph="เช่น ซันเซ็ต ทาวเวอร์" placeholder="e.g. Sunset Tower"/></div>
+            <div class="field"><label data-en="6.2c Room / Unit No." data-th="6.2c ห้อง / ยูนิต">6.2c Room / Unit No.</label><input type="text" data-en-ph="e.g. Unit 3B" data-th-ph="เช่น ห้อง 3B" placeholder="e.g. Unit 3B"/></div>
+            <div class="field"><label data-en="6.2d Floor" data-th="6.2d ชั้น">6.2d Floor</label><input type="text" data-en-ph="e.g. 12th Floor" data-th-ph="เช่น ชั้น 12" placeholder="e.g. 12th Floor"/></div>
+            <div class="field"><label data-en="6.2e Street" data-th="6.2e ถนน">6.2e Street</label><input type="text" data-en-ph="e.g. Main Street" data-th-ph="เช่น ถนนสีลม" placeholder="e.g. Main Street"/></div>
+            <div class="field"><label data-en="6.2f Town / Subdistrict" data-th="6.2f ตำบล / แขวง">6.2f Town / Subdistrict</label><input type="text" data-en-ph="e.g. Silom" data-th-ph="เช่น สีลม" placeholder="e.g. Silom"/></div>
+            <div class="field"><label data-en="6.2g District" data-th="6.2g อำเภอ / เขต">6.2g District</label><input type="text" data-en-ph="e.g. Bang Rak" data-th-ph="เช่น บางรัก" placeholder="e.g. Bang Rak"/></div>
+            <div class="field"><label data-en="6.2h Postal Code" data-th="6.2h รหัสไปรษณีย์">6.2h Postal Code</label><input type="text" placeholder="e.g. 10500"/></div>
+          </div>
+        </div>
+        <div>
+          <div class="bene-sub-label" data-en="6.3 – 6.6 Banking Details" data-th="6.3 – 6.6 ข้อมูลธนาคาร">6.3 – 6.6 Banking Details</div>
+          <div class="bank-grid">
+            <div class="field"><label data-en="6.3 Bank Name &amp; Branch" data-th="6.3 ชื่อธนาคาร &amp; สาขา">6.3 Bank Name &amp; Branch</label><input type="text" data-en-ph="e.g. Chase Bank, Manhattan Branch" data-th-ph="เช่น ธนาคารกสิกรไทย สาขาสีลม" placeholder="e.g. Chase Bank, Manhattan Branch"/></div>
+            <div class="field"><label data-en="6.4 Bank Address" data-th="6.4 ที่อยู่ธนาคาร">6.4 Bank Address</label><input type="text" data-en-ph="Full address of the bank branch" data-th-ph="ที่อยู่เต็มของสาขาธนาคาร" placeholder="Full address of the bank branch"/></div>
+            <div class="field"><label data-en="6.5 Account Number / IBAN" data-th="6.5 เลขที่บัญชี / IBAN">6.5 Account No. / IBAN</label><input type="text" data-en-ph="e.g. GB29 NWBK 6016 1331 9268 19" data-th-ph="เช่น 000-0-00000-0" placeholder="e.g. GB29 NWBK 6016 1331 9268 19" style="font-family:var(--mono);letter-spacing:.03em"/></div>
+            <div class="field"><label data-en="6.6 SWIFT / BIC Code" data-th="6.6 รหัส SWIFT / BIC">6.6 SWIFT / BIC</label><input type="text" id="swift-input" data-en-ph="e.g. CHASUS33" data-th-ph="เช่น KASITHBK" placeholder="e.g. CHASUS33" style="font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase"/></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIGNATURE -->
+    <div class="sig-strip">
+      <div class="sig-box">
+        <label data-en="Authorized Signature" data-th="ลายมือชื่อผู้มีอำนาจ">Authorized Signature</label>
+        <div class="sig-line"><input type="text" data-en-ph="Sign or type your name here" data-th-ph="ลงลายมือชื่อหรือพิมพ์ชื่อที่นี่" placeholder="Sign or type your name here"/></div>
+      </div>
+      <div class="sig-box">
+        <label data-en="Date" data-th="วันที่">Date</label>
+        <div class="sig-line"><input type="date" id="sig-date"/></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ── LANGUAGE ─────────────────────────────────────────────────
+  let currentLang = 'en';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-th').classList.toggle('active', lang === 'th');
+
+    document.getElementById('inv-word-en').style.display = lang === 'en' ? 'block' : 'none';
+    document.getElementById('inv-word-th').style.display = lang === 'th' ? 'block' : 'none';
+
+    document.body.style.fontFamily = lang === 'th' ? '"Sarabun","DM Sans",system-ui,sans-serif' : '"DM Sans",system-ui,sans-serif';
+
+    // Swap text content for all data-en/data-th elements
+    document.querySelectorAll('[data-en]').forEach(el => {
+      if (['INPUT','TEXTAREA','SELECT'].includes(el.tagName)) return;
+      const val = el.getAttribute('data-' + lang);
+      if (val) el.textContent = val;
+    });
+
+    // Swap placeholders
+    document.querySelectorAll('[data-en-ph]').forEach(el => {
+      const ph = el.getAttribute('data-' + lang + '-ph') || el.getAttribute('data-en-ph');
+      el.placeholder = ph;
+    });
+  }
+
+  // ── ROWS ─────────────────────────────────────────────────────
+  let rowCount = 0;
+
+  function rowPh() {
+    return currentLang === 'th'
+      ? { desc: 'อธิบายบริการหรืองานที่ส่งมอบ…', unit: 'ชม./วัน/งาน' }
+      : { desc: 'Describe the service or deliverable…', unit: 'hrs / days / flat' };
+  }
+
+  function addRow() {
+    rowCount++;
+    const id = rowCount;
+    const ph = rowPh();
+    const row = document.createElement('div');
+    row.className = 'service-row';
+    row.id = 'row-' + id;
+    row.innerHTML = `
+      <input type="text" placeholder="${ph.desc}" data-en-ph="Describe the service or deliverable…" data-th-ph="อธิบายบริการหรืองานที่ส่งมอบ…"/>
+      <input type="number" class="right" placeholder="1" min="0" step="any" oninput="calcRow(${id})" id="qty-${id}"/>
+      <input type="text" placeholder="${ph.unit}" data-en-ph="hrs / days / flat" data-th-ph="ชม./วัน/งาน" id="unit-${id}"/>
+      <input type="number" class="right" placeholder="0.00" min="0" step="0.01" oninput="calcRow(${id})" id="price-${id}"/>
+      <input type="text" class="right row-total" readonly placeholder="0.00" id="total-${id}"/>
+    `;
+    document.getElementById('service-rows').appendChild(row);
+    row.querySelector('input').focus();
+  }
+
+  function calcRow(id) {
+    const qty   = parseFloat(document.getElementById('qty-' + id)?.value)   || 0;
+    const price = parseFloat(document.getElementById('price-' + id)?.value) || 0;
+    const el = document.getElementById('total-' + id);
+    const total = qty * price;
+    if (el) el.value = total > 0 ? total.toFixed(2) : '';
+    calcTotals();
+  }
+
+  function calcTotals() {
+    let sub = 0;
+    for (let i = 1; i <= rowCount; i++) sub += parseFloat(document.getElementById('total-' + i)?.value) || 0;
+    const disc  = parseFloat(document.getElementById('discount').value) || 0;
+    const tax   = parseFloat(document.getElementById('tax').value)      || 0;
+    document.getElementById('subtotal').value    = sub > 0 ? sub.toFixed(2) : '';
+    document.getElementById('grand-total').value = (sub - disc + tax) > 0 ? (sub - disc + tax).toFixed(2) : '';
+  }
+
+  // Auto-uppercase SWIFT
+  document.getElementById('swift-input').addEventListener('input', function(){ this.value = this.value.toUpperCase(); });
+
+  // Defaults
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('inv-date').value = today;
+  document.getElementById('sig-date').value = today;
+  const due = new Date(); due.setDate(due.getDate() + 30);
+  document.getElementById('due-date').value = due.toISOString().split('T')[0];
+
+  addRow(); addRow(); addRow();
+</script>
+</body>
+</html>
